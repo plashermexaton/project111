@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Цифровая гигиена - Защити себя в интернете</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0f1f;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            background: #030617;
+            border-bottom: 2px solid #1f8a4c;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #c0f0d8, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #cfdfed;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: #2ecc71;
+        }
+        .hero {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: radial-gradient(circle at 20% 30%, #0f172a, #030617);
+            margin-bottom: 40px;
+            border-radius: 0 0 40px 40px;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #fff, #6ee7b7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 20px;
+            color: #b9c7d9;
+        }
+        .badge {
+            background: #1f8a4c30;
+            padding: 6px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px solid #2ecc71;
+            font-size: 0.9rem;
+        }
+        .qr-box {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .qr-code {
+            background: white;
+            padding: 8px;
+            border-radius: 20px;
+            width: 100px;
+            height: 100px;
+        }
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+        }
+        section {
+            margin: 50px 0;
+            scroll-margin-top: 80px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-left: 4px solid #2ecc71;
+            padding-left: 18px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #111827;
+            border-radius: 24px;
+            padding: 22px;
+            border: 1px solid #1f2a3e;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #2ecc71;
+            transform: translateY(-4px);
+        }
+        .card h3 {
+            color: #2ecc71;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+        .step-list {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .step-list li {
+            margin-bottom: 8px;
+        }
+        .screenshot-mock {
+            background: #1e293b;
+            padding: 10px;
+            border-radius: 12px;
+            margin-top: 12px;
+            border-left: 3px solid #2ecc71;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .btn {
+            background: #2ecc71;
+            color: #030617;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        .danger-block, .soft-block {
+            background: #111827;
+            border-radius: 28px;
+            padding: 28px;
+        }
+        .danger-block {
+            border: 1px solid #e74c3c;
+        }
+        .soft-block {
+            border: 1px solid #e67e22;
+        }
+        .warning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .warning-card {
+            background: #1a1f2e;
+            border-radius: 18px;
+            padding: 16px;
+            border-left: 3px solid #e74c3c;
+        }
+        .warning-card ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+        .action-box {
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .checklist {
+            background: #111827;
+            border-radius: 28px;
+            padding: 28px;
+        }
+        .checklist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2ecc71;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #1f2a44;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #1f2a44;
+        }
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: #2ecc71;
+        }
+        .checklist-item span {
+            flex: 1;
+        }
+        .completed span {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .badge {
+            background: #2ecc71;
+            color: #030617;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            opacity: 0;
+        }
+        .completed .badge {
+            opacity: 1;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: #030617;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            z-index: 999;
+            animation: slide 0.3s, hide 0.3s 2s forwards;
+        }
+        @keyframes slide {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes hide {
+            to { opacity: 0; visibility: hidden; }
+        }
+        .test-box {
+            background: #111827;
+            border-radius: 28px;
+            padding: 28px;
+            margin-top: 20px;
+        }
+        .password-group {
+            display: flex;
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .password-group input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #1f2a44;
+            background: #0f172a;
+            color: white;
+        }
+        .meter {
+            height: 6px;
+            background: #1f2a44;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .meter-fill {
+            width: 0%;
+            height: 100%;
+            background: #e74c3c;
+            border-radius: 6px;
+        }
+        .quiz-item {
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .quiz-item p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2ecc71;
+        }
+        .quiz-opt {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 5px 0;
+        }
+        .links-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .link-card {
+            background: #111827;
+            padding: 16px 24px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            min-width: 180px;
+        }
+        .link-card:hover {
+            background: #1f8a4c;
+        }
+        footer {
+            background: #030617;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid #1f8a4c;
+        }
+        @media (max-width: 700px) {
+            .nav {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="nav">
+            <div class="logo">🛡️ Цифровая гигиена</div>
+            <ul class="nav-links">
+                <li><a href="#threats">Угрозы</a></li>
+                <li><a href="#rules">Правила</a></li>
+                <li><a href="#danger">Опасность</a></li>
+                <li><a href="#soft">Софт</a></li>
+                <li><a href="#test">Тест</a></li>
+                <li><a href="#checklist">Чек-лист</a></li>
+                <li><a href="#links">Ссылки</a></li>
+                <li><a href="#about">О проекте</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="container">
+            <h1>Твоя безопасность в интернете — в твоих руках</h1>
+            <p>Как защитить аккаунты, данные и личную жизнь от киберугроз. Простые шаги к цифровой гигиене.</p>
+            <div class="badge">🔐 2FA · Антифишинг · Надёжные пароли</div>
+            <div class="qr-box">
+                <div class="qr-code" id="qrImage"></div>
+                <div>📱 Сканируй QR-код<br><span id="siteUrl" style="font-size:12px;"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="threats">
+            <h2 class="section-title">⚠️ Основные угрозы</h2>
+            <div class="cards-grid">
+                <div class="card"><h3>🎣 Фишинг</h3><p>Поддельные сайты и письма. Пример: «Ваш аккаунт заблокирован»</p><div class="screenshot-mock">📧 http://vk-fake.com/login</div></div>
+                <div class="card"><h3>🧠 Социальная инженерия</h3><p>Звонок «из банка» — просят код из СМС.</p></div>
+                <div class="card"><h3>🦠 Вредоносное ПО</h3><p>Вирусы, трояны. Часто под видом пиратского софта.</p></div>
+                <div class="card"><h3>🔍 Доксинг</h3><p>Слив личных данных. Закрой профиль в соцсетях!</p></div>
+            </div>
+        </section>
+
+        <section id="rules">
+            <h2 class="section-title">🛡️ Правила защиты</h2>
+            <div class="card" style="margin-bottom:20px">
+                <h3>🔐 Надёжный пароль</h3>
+                <p>Фразы из 4+ слов + цифры и символы. Пример: <strong>Кот#Спит@2026</strong>. Используй менеджеры паролей.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card"><h3>📱 2FA в Telegram</h3><ol class="step-list"><li>Настройки → Конфиденциальность → Облачный пароль</li><li>Установи пароль</li><li>Подтверди email</li></ol></div>
+                <div class="card"><h3>💙 2FA во ВКонтакте</h3><ol class="step-list"><li>Настройки → Безопасность → Подтверждение входа</li><li>Выбери приложение-аутентификатор</li><li>Сохрани коды</li></ol></div>
+                <div class="card"><h3>🔒 Приватность соцсетей</h3><ul class="step-list"><li>Закрытый профиль</li><li>Отключить поиск по номеру</li><li>Скрыть подписчиков</li></ul></div>
+                <div class="card"><h3>🔗 Проверка ссылок</h3><p>Наведи курсор, посмотри реальный URL. Остерегайся опечаток.</p></div>
+            </div>
+        </section>
+
+        <section id="danger">
+            <h2 class="section-title">⚠️ Ваши данные в опасности?</h2>
+            <div class="danger-block">
+                <p><strong>Признаки взлома или заражения:</strong></p>
+                <div class="warning-grid">
+                    <div class="warning-card"><strong>🔐 Взлом аккаунта</strong><ul><li>Не заходит пароль</li><li>Вход с чужих устройств</li><li>Странные посты</li></ul></div>
+                    <div class="warning-card"><strong>💻 Заражение</strong><ul><li>Тормозит</li><li>Реклама везде</li><li>Приложения сами ставятся</li></ul></div>
+                    <div class="warning-card"><strong>📧 Фишинг</strong><ul><li>Перешёл по ссылке из письма</li><li>Звонок «из банка» с просьбой кода</li></ul></div>
+                </div>
+                <div class="action-box">
+                    <h3 style="color:#e74c3c">🚨 Что делать:</h3>
+                    <ol><li>Сменить пароль</li><li>Завершить все сеансы</li><li>Включить 2FA</li><li>Проверить антивирусом</li><li>Сказать друзьям</li><li>В техподдержку</li></ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="soft">
+            <h2 class="section-title">⚠️ Опасный софт</h2>
+            <div class="soft-block">
+                <p><strong>Чего нельзя качать:</strong></p>
+                <div class="warning-grid">
+                    <div class="warning-card" style="border-left-color:#e67e22"><strong>Опасные категории</strong><ul><li>Взломанные приложения</li><li>Аналоги из левых источников</li><li>Моды с бесконечной валютой</li><li>Накрутки лайков</li><li>Приложения не из Google Play/App Store</li></ul></div>
+                    <div class="warning-card" style="border-left-color:#e67e22"><strong>Чем грозит</strong><ul><li>Угон аккаунтов</li><li>Кража денег</li><li>Устройство в бот-сети</li><li>Шифрование файлов</li></ul></div>
+                </div>
+                <div class="action-box" style="background:#1f2a2e">
+                    <h3 style="color:#f39c12">✅ Как защититься:</h3>
+                    <ul><li>Качай только из официальных магазинов</li><li>Смотри разрешения приложений</li><li>Антивирус</li></ul>
+                    <div style="margin-top:12px;padding:10px;background:#0f172a;border-radius:12px"><strong>📌 Запомни:</strong> Бесплатный сыр — только в мышеловке.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="test">
+            <h2 class="section-title">🔍 Проверь себя</h2>
+            <div class="test-box">
+                <h3 style="color:#2ecc71">📝 1. Надёжность пароля</h3>
+                <div class="password-group">
+                    <input type="password" id="password" placeholder="Введи пароль...">
+                    <button id="showPwdBtn" class="btn">👁️</button>
+                </div>
+                <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+                <div id="pwdStrength"></div>
+                <div id="pwdTips" style="margin-top:12px;background:#0f172a;padding:12px;border-radius:16px;display:none"></div>
+            </div>
+            <div class="test-box">
+                <h3 style="color:#2ecc71">🧼 2. Цифровая гигиена</h3>
+                <div id="quizBlock"></div>
+                <button id="calcHygiene" class="btn" style="margin-top:15px;width:100%">Оценить</button>
+                <div id="hygieneRes" style="display:none;margin-top:20px">
+                    <div style="text-align:center"><div id="scoreCircle" style="width:100px;height:100px;border-radius:50%;margin:0 auto"></div></div>
+                    <div id="hygieneAdvice" style="background:#0f172a;padding:16px;border-radius:18px;margin-top:15px"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checklist">
+            <h2 class="section-title">✅ Чек-лист</h2>
+            <div class="checklist">
+                <div class="checklist-header">
+                    <span>🏆 Прогресс</span>
+                    <div class="progress-bar"><div class="progress-fill" id="checkProgress"></div></div>
+                    <span id="checkCount">0/10</span>
+                </div>
+                <div id="checklistItems"></div>
+                <button id="resetCheck" class="btn" style="margin-top:20px;background:#2c3e66">🔄 Сбросить</button>
+                <div id="congrats" style="display:none;margin-top:20px;padding:16px;background:linear-gradient(135deg,#f1c40f,#e67e22);border-radius:20px;text-align:center;font-weight:bold">🏆 ПОЗДРАВЛЯЮ! Ты прошёл весь чек-лист! 🔒</div>
+            </div>
+        </section>
+
+        <section id="links">
+            <h2 class="section-title">🌐 Полезные ссылки</h2>
+            <div class="links-grid">
+                <a href="https://www.kaspersky.ru" target="_blank" class="link-card">🛡️ Лаборатория Касперского</a>
+                <a href="https://digital-likbez.datalesson.ru" target="_blank" class="link-card">📘 Цифровой ликбез</a>
+                <a href="https://rkn.gov.ru" target="_blank" class="link-card">⚖️ Роскомнадзор</a>
+                <a href="https://www.gosuslugi.ru" target="_blank" class="link-card">🏛️ Госуслуги</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">ℹ️ О проекте</h2>
+            <div class="card">
+                <p><strong>Автор:</strong> Зотов Макар, 9А класс.</p>
+                <p><strong>Цель:</strong> на основе анкетирования создать сайт по цифровой гигиене.</p>
+                <p><strong>Почему эти темы?</strong> Анкета показала: сложнее всего с 2FA, фишингом и паролями.</p>
+                <p><strong>Источники:</strong> Лаборатория Касперского, Цифровой ликбез, Роскомнадзор.</p>
+                <div style="background:linear-gradient(135deg,#1f8a4c20,#0f172a);border-radius:18px;padding:14px;margin-top:16px;text-align:center">🧑‍🎓 Индивидуальный проект, 2026 год</div>
+            </div>
+        </section>
+    </div>
+</footer>
+<footer>
+    <div class="container">
+        <p>© 2026 Цифровая гигиена — сайт по кибербезопасности</p>
+        <p>🔒 Безопасность в интернете начинается с тебя</p>
+    </div>
+</footer>
+
+<script>
+    // -------- всякая мелочь ----------
+    let urlNow = window.location.href;
+    document.getElementById('siteUrl').innerText = urlNow;
+    let qrDiv = document.getElementById('qrImage');
+    if(qrDiv) {
+        let img = document.createElement('img');
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=' + encodeURIComponent(urlNow);
+        img.style.width = '100%';
+        qrDiv.appendChild(img);
+    }
+
+    // ----- тост -----
+    function toastMsg(msg) {
+        let t = document.createElement('div');
+        t.className = 'toast';
+        t.innerText = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2300);
+    }
+
+    // ----- проверка пароля -----
+    let pwdInp = document.getElementById('password');
+    let meter = document.getElementById('meterFill');
+    let pwdStr = document.getElementById('pwdStrength');
+    let tipsBlock = document.getElementById('pwdTips');
+    let showBtn = document.getElementById('showPwdBtn');
+    let showFlag = false;
+
+    function checkPwd(p) {
+        let s = 0, tips = [];
+        if(!p) return {score:0, txt:'Введи пароль', color:'#1f2a44', tips:[]};
+        if(p.length>=8) s++;
+        if(p.length>=12) s++;
+        if(p.length<8) tips.push('❌ Слишком короткий (минимум 8)');
+        else if(p.length<12) tips.push('⚠️ Сделай длиннее 12 символов');
+        if(/[A-ZА-Я]/.test(p)) s++; else tips.push('❌ Добавь заглавные буквы');
+        if(/[a-zа-я]/.test(p)) s++; else tips.push('❌ Добавь строчные');
+        if(/[0-9]/.test(p)) s++; else tips.push('❌ Добавь цифры');
+        if(/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(p)) s++; else tips.push('❌ Добавь спецсимволы');
+        let weak = ['password','123456','qwerty','admin'];
+        for(let i=0;i<weak.length;i++) if(p.toLowerCase().indexOf(weak[i])>=0) { s=Math.max(0,s-2); tips.push('⚠️ Слишком простой'); break; }
+        s = Math.min(6,s);
+        let txt, col;
+        if(s<=2) { txt='Слабый пароль 😟'; col='#e74c3c'; }
+        else if(s<=4) { txt='Средний пароль 😐'; col='#f39c12'; }
+        else if(s<=5) { txt='Хороший пароль 🙂'; col='#3498db'; }
+        else { txt='Отличный пароль! 🔒'; col='#2ecc71'; }
+        return {score:s, txt:txt, color:col, tips:tips};
+    }
+    function updatePwd() {
+        let res = checkPwd(pwdInp.value);
+        let percent = (res.score/6)*100;
+        meter.style.width = percent+'%';
+        meter.style.backgroundColor = res.color;
+        pwdStr.innerText = res.txt;
+        pwdStr.style.color = res.color;
+        if(pwdInp.value && res.tips.length) {
+            tipsBlock.style.display = 'block';
+            let html = '<strong>📌 Советы:</strong><ul>';
+            for(let i=0;i<res.tips.length;i++) html += '<li>'+res.tips[i]+'</li>';
+            html += '</ul>';
+            tipsBlock.innerHTML = html;
+        } else if(pwdInp.value && !res.tips.length) {
+            tipsBlock.style.display = 'block';
+            tipsBlock.innerHTML = '<strong>📌 Советы:</strong><ul><li>✅ Всё супер, пароль надёжный!</li></ul>';
+        } else tipsBlock.style.display = 'none';
+    }
+    pwdInp.addEventListener('input', updatePwd);
+    showBtn.onclick = () => {
+        showFlag = !showFlag;
+        pwdInp.type = showFlag ? 'text' : 'password';
+        showBtn.innerText = showFlag ? '🙈' : '👁️';
+    };
+
+    // ----- опросник гигиены -----
+    let quests = [
+        "Разные пароли для разных сервисов?",
+        "2FA в важных аккаунтах?",
+        "Проверяешь ссылки перед переходом?",
+        "Обновляешь приложения?",
+        "Используешь менеджер паролей?",
+        "Профиль в соцсетях закрыт?",
+        "Не выкладываешь фото документов?",
+        "Распознаёшь фишинг?",
+        "Антивирус стоит?",
+        "Осторожен с публичным Wi-Fi?"
+    ];
+    let weights = [2,2,1.5,1.5,1.5,1.5,1.5,1.5,1,1];
+    let quizDiv = document.getElementById('quizBlock');
+    if(quizDiv) {
+        for(let i=0;i<quests.length;i++) {
+            let d = document.createElement('div');
+            d.className = 'quiz-item';
+            d.innerHTML = '<p>'+(i+1)+'. '+quests[i]+'</p>'+
+                '<div class="quiz-opt"><input type="radio" name="q'+i+'" value="yes"> ✅ Да</div>'+
+                '<div class="quiz-opt"><input type="radio" name="q'+i+'" value="no"> ❌ Нет</div>'+
+                '<div class="quiz-opt"><input type="radio" name="q'+i+'" value="sometimes"> ⚠️ Иногда</div>';
+            quizDiv.appendChild(d);
+        }
+    }
+    let calcBtn = document.getElementById('calcHygiene');
+    let hygRes = document.getElementById('hygieneRes');
+    let scoreCircle = document.getElementById('scoreCircle');
+    let adviceDiv = document.getElementById('hygieneAdvice');
+    calcBtn.onclick = () => {
+        let total = 0, maxS = 0;
+        for(let i=0;i<quests.length;i++) {
+            let sel = document.querySelector('input[name="q'+i+'"]:checked');
+            if(sel) {
+                if(sel.value === 'yes') total += weights[i];
+                else if(sel.value === 'sometimes') total += weights[i]*0.5;
+            }
+            maxS += weights[i];
+        }
+        let percent = maxS ? Math.round((total/maxS)*100) : 0;
+        let angle = (percent/100)*360;
+        let col = percent>=80 ? '#2ecc71' : percent>=60 ? '#3498db' : percent>=40 ? '#f39c12' : '#e74c3c';
+        scoreCircle.style.background = 'conic-gradient('+col+' 0deg '+angle+'deg, #1f2a44 '+angle+'deg 360deg)';
+        let msg = '';
+        if(percent<50) msg = '⚠️ Цифровая гигиена хромает. Пройди чек-лист!';
+        else if(percent<80) msg = '👍 Неплохо, но есть над чем работать. Посмотри чек-лист.';
+        else msg = '🎉 Отлично! Ты молодец, продолжай в том же духе!';
+        adviceDiv.innerHTML = '<strong>📋 Результат:</strong><br>'+msg;
+        hygRes.style.display = 'block';
+    };
+
+    // ----- чек-лист с сохранением -----
+    let checkItems = [
+        "У меня разные пароли на разных сайтах.",
+        "Я использую менеджер паролей.",
+        "У меня включена 2FA в Telegram.",
+        "У меня включена 2FA во ВКонтакте.",
+        "У меня включена 2FA на Госуслугах.",
+        "Мой профиль в соцсетях закрыт.",
+        "Я не перехожу по подозрительным ссылкам.",
+        "Я не выкладываю фото документов и билетов.",
+        "Я регулярно обновляю приложения.",
+        "Я знаю, куда обращаться при взломе."
+    ];
+    let msgs = [
+        '🔑 Разные пароли — круто!',
+        '🗝️ Менеджер паролей — отлично!',
+        '📱 Telegram в безопасности!',
+        '💙 2FA во ВК включена!',
+        '🏛️ Госуслуги защищены!',
+        '👤 Приватность настроена!',
+        '🔗 Осторожность с ссылками — супер!',
+        '📄 Не публикуешь документы — молодец!',
+        '📱 Обновления — важно!',
+        '📞 Знаешь куда звонить — готов!'
+    ];
+    let states = new Array(10).fill(false);
+    let container = document.getElementById('checklistItems');
+    let progFill = document.getElementById('checkProgress');
+    let countSpan = document.getElementById('checkCount');
+    let congratsDiv = document.getElementById('congrats');
+    let resetCh = document.getElementById('resetCheck');
+
+    function saveState() {
+        localStorage.setItem('myChecklist', JSON.stringify(states));
+    }
+    function loadState() {
+        let saved = localStorage.getItem('myChecklist');
+        if(saved) {
+            let arr = JSON.parse(saved);
+            for(let i=0;i<arr.length && i<10;i++) states[i] = arr[i];
+        }
+        renderList();
+    }
+    function renderList() {
+        container.innerHTML = '';
+        for(let i=0;i<checkItems.length;i++) {
+            let div = document.createElement('div');
+            div.className = 'checklist-item';
+            if(states[i]) div.classList.add('completed');
+            div.innerHTML = '<input type="checkbox" data-idx="'+i+'" '+(states[i] ? 'checked' : '')+'>'+
+                            '<span>'+checkItems[i]+'</span>'+
+                            '<span class="badge">✅</span>';
+            container.appendChild(div);
+        }
+        let cbs = document.querySelectorAll('#checklistItems input');
+        for(let i=0;i<cbs.length;i++) {
+            cbs[i].addEventListener('change', function(e) {
+                let idx = parseInt(this.getAttribute('data-idx'));
+                states[idx] = this.checked;
+                saveState();
+                renderList();
+                updateProgress();
+                if(this.checked) toastMsg(msgs[idx]);
+                else toastMsg('⚠️ Пункт снят');
+            });
+        }
+        updateProgress();
+    }
+    function updateProgress() {
+        let done = 0;
+        for(let i=0;i<states.length;i++) if(states[i]) done++;
+        let percent = (done/10)*100;
+        progFill.style.width = percent+'%';
+        countSpan.innerText = done+'/10';
+        if(done===10) {
+            congratsDiv.style.display = 'block';
+            toastMsg('🎉 Ура! Ты прошёл весь чек-лист!');
+        } else congratsDiv.style.display = 'none';
+    }
+    resetCh.onclick = () => {
+        for(let i=0;i<states.length;i++) states[i]=false;
+        saveState();
+        renderList();
+        toastMsg('Чек-лист сброшен');
+    };
+    loadState();
+
+    // ----- плавный скролл -----
+    let allLinks = document.querySelectorAll('.nav-links a');
+    for(let i=0;i<allLinks.length;i++) {
+        allLinks[i].onclick = function(e) {
+            e.preventDefault();
+            let id = this.getAttribute('href').slice(1);
+            let el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior: 'smooth' });
+        };
+    }
+
+    // ----- анимация при скролле (простенькая) -----
+    let animBlocks = document.querySelectorAll('.card, .checklist, .link-card, .test-box, .danger-block, .soft-block');
+    let observer = new IntersectionObserver((entries) => {
+        for(let e of entries) {
+            if(e.isIntersecting) {
+                e.target.style.opacity = '1';
+                e.target.style.transform = 'translateY(0)';
+            }
+        }
+    }, { threshold: 0.1 });
+    for(let i=0;i<animBlocks.length;i++) {
+        animBlocks[i].style.opacity = '0';
+        animBlocks[i].style.transform = 'translateY(20px)';
+        animBlocks[i].style.transition = 'all 0.4s';
+        observer.observe(animBlocks[i]);
+    }
+</script>
+</body>
+</html>
